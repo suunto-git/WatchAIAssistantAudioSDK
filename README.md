@@ -7,18 +7,18 @@ An iOS Swift package for the Suunto Watch AI Assistant. It wraps Alibaba Cloud N
 - iOS 16 or later and Swift tools 5.9 or later.
 - arm64 iOS devices and arm64 or x86_64 iOS simulators. x86_64 simulator support starts with version `1.0.1`.
 
-Version `1.0.1` bundles Alibaba Cloud NUI `2.7.6` (application `037`) and pins `swift-opus` to `0.0.2`. [Alibaba Cloud NUI SDK documentation](https://www.alibabacloud.com/help/en/model-studio/sdk-selection-and-download)
+Version `1.0.2` bundles Alibaba Cloud NUI `2.7.6` (application `037`) and pins `swift-opus` to `0.0.2`. [Alibaba Cloud NUI SDK documentation](https://www.alibabacloud.com/help/en/model-studio/sdk-selection-and-download)
 
 The simulator framework combines the arm64 slice from the official `Release/nuisdk.xcframework` with the x86_64 slice from `Release/nuisdk.framework` in the same vendor archive (`a4a73c7c87be781d450a73865fe0fe7f`).
 
 ## Installation
 
-In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/suunto-git/WatchAIAssistantAudioSDK.git`, and select **Exact Version** `1.0.1`. Add the `WatchAIAssistantAudioSDK` library to each iOS app target that uses it.
+In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/suunto-git/WatchAIAssistantAudioSDK.git`, and select **Exact Version** `1.0.2`. Add the `WatchAIAssistantAudioSDK` library to each iOS app target that uses it.
 
 For a Swift package, add the dependency to `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/suunto-git/WatchAIAssistantAudioSDK.git", exact: "1.0.1")
+.package(url: "https://github.com/suunto-git/WatchAIAssistantAudioSDK.git", exact: "1.0.2")
 ```
 
 Then add the product to the consuming target's dependencies.

@@ -9,6 +9,10 @@ let package = Package(
     targets: [
         .target(
             name: "WatchAIAssistantAudioSDK",
+            dependencies: ["nuisdk", "WatchAIAssistantAudioInterop", .product(name: "Copus", package: "swift-opus")]
+        ),
+        .target(
+            name: "WatchAIAssistantAudioInterop",
             dependencies: ["nuisdk", .product(name: "Copus", package: "swift-opus")]
         ),
         .binaryTarget(name: "nuisdk", path: "Vendor/nuisdk.xcframework")
