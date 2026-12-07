@@ -1,5 +1,5 @@
 #pragma once
 
-#include <opus.h>
+struct OpusEncoder;
 
-int STWatchAIOpusEncoderSetInt(OpusEncoder *encoder, int request, int value);
+int STWatchAIOpusEncoderSetInt(struct OpusEncoder *encoder, int request, int value);

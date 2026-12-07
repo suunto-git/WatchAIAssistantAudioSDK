@@ -1,10 +1,4 @@
 module WatchAIAssistantAudioInterop {
     header "OpusControl.h"
     export *
-
-    explicit module NUI {
-        requires objc
-        header "NUIImports.h"
-        export *
-    }
 }

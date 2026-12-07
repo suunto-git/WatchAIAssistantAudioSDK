@@ -28,6 +28,10 @@
 		<data>
 		jhe6am4ShLPZP3ansMYN3sEmzYM=
 		</data>
+		<key>Modules/module.modulemap</key>
+		<data>
+		hYDQ88bUB7d9FUJLqL7HB0TEY6w=
+		</data>
 		<key>Resources.bundle/cei.json</key>
 		<data>
 		2RBDHa4J/kwoCW3zgvVuQb6TXAY=
@@ -80,6 +84,13 @@
 			<key>hash2</key>
 			<data>
 			DmUis8XyrskpITzOaSl5jbI9wy2RscruwjvYVs/bpY4=
+			</data>
+		</dict>
+		<key>Modules/module.modulemap</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			pn2YQ+yXqia7LQFu4+qi1zMJF42/yxW72x7/hi7cfjs=
 			</data>
 		</dict>
 		<key>Resources.bundle/cei.json</key>

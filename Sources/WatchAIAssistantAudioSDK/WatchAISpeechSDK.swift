@@ -1,5 +1,5 @@
 import Foundation
-import WatchAIAssistantAudioInterop.NUI
+import nuisdk
 
 public enum STWatchAIRecognitionEvent: Int, Sendable {
     case ready, partial, final, completed, failed
