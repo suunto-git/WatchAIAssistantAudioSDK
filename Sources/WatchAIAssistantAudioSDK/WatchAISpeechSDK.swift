@@ -47,6 +47,12 @@ public final class STWatchAISpeechSDK: NSObject {
         }
     }
 
+    /// Ends audio input and keeps recognition callbacks active for the final result.
+    public func finishRecognitionInput() -> Int32 {
+        guard let recognizer else { return SDK_NOT_INIT }
+        return recognizer.nui_dialog_cancel(false)
+    }
+
     public func stopRecognition() {
         callbacks.recognition = nil
         recognizer?.delegate = nil
