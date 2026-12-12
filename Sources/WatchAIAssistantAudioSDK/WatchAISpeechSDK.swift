@@ -9,6 +9,11 @@ public typealias STWatchAIRecognitionHandler = (STWatchAIRecognitionEvent, Strin
 public typealias STWatchAISynthesisHandler = (Data?, Bool, Int32) -> Void
 
 public final class STWatchAISpeechSDK: NSObject {
+    private struct RecognitionHandlers {
+        let event: STWatchAIRecognitionHandler
+        let audioInputOpen: (@Sendable () -> Void)?
+    }
+
     private let callbacks = Callbacks()
     private var recognizer: NeoNui?
     private var synthesizer: StreamInputTts?
@@ -18,8 +23,22 @@ public final class STWatchAISpeechSDK: NSObject {
         options: String,
         handler: @escaping STWatchAIRecognitionHandler
     ) -> Int32 {
+        startRecognition(configuration: configuration, options: options, onAudioInputOpen: nil, handler: handler)
+    }
+
+    /// Starts recognition and reports when NUI opens audio input.
+    ///
+    /// The audio input callback can arrive on a NUI thread before this method returns.
+    /// For manual audio push, call `appendPCM(_:)` on the context that owns this instance
+    /// after a successful start and after `onAudioInputOpen` fires.
+    public func startRecognition(
+        configuration: String,
+        options: String,
+        onAudioInputOpen: (@Sendable () -> Void)?,
+        handler: @escaping STWatchAIRecognitionHandler
+    ) -> Int32 {
         guard let recognizer = NeoNui.get_instance() else { return SDK_NOT_INIT }
-        callbacks.recognition = handler
+        callbacks.recognition = RecognitionHandlers(event: handler, audioInputOpen: onAudioInputOpen)
         recognizer.delegate = callbacks
         var code = recognizer.nui_initialize(configuration, logLevel: NUI_LOG_LEVEL_NONE, saveLog: false)
         guard code == SUCCESS else {
@@ -91,18 +110,24 @@ public final class STWatchAISpeechSDK: NSObject {
 
     private final class Callbacks: NSObject, NeoNuiSdkDelegate, StreamInputTtsDelegate {
         private let lock = NSLock()
-        private var recognitionHandler: STWatchAIRecognitionHandler?
+        private var recognitionHandlers: RecognitionHandlers?
         private var synthesisHandler: STWatchAISynthesisHandler?
 
-        // NUI can call its delegates on a different thread from start and stop.
-        var recognition: STWatchAIRecognitionHandler? {
-            get { lock.withLock { recognitionHandler } }
-            set { lock.withLock { recognitionHandler = newValue } }
+        /// NUI can call its delegates on a different thread from start and stop.
+        var recognition: RecognitionHandlers? {
+            get { lock.withLock { recognitionHandlers } }
+            set { lock.withLock { recognitionHandlers = newValue } }
         }
 
         var synthesis: STWatchAISynthesisHandler? {
             get { lock.withLock { synthesisHandler } }
             set { lock.withLock { synthesisHandler = newValue } }
+        }
+
+        func onNuiAudioStateChanged(_ state: NuiAudioState) {
+            if state == STATE_OPEN {
+                recognition?.audioInputOpen?()
+            }
         }
 
         func onNuiEventCallback(
@@ -113,7 +138,7 @@ public final class STWatchAISpeechSDK: NSObject {
             ifFinish _: Bool,
             retCode code: Int32
         ) {
-            guard let handler = recognition else { return }
+            guard let handler = recognition?.event else { return }
             switch event {
             case EVENT_TRANSCRIBER_STARTED, EVENT_ASR_STARTED:
                 handler(.ready, nil, code)
